@@ -18,7 +18,7 @@ include = ["ni_python_styleguide/config.toml"]
 
 [tool.poetry.dependencies]
 python = "^3.9"
-pathspec = ">=0.11.1,<2.0"
+pathspec = ">=0.11.1"
 
 # Tools we aggregate
 flake8 = [
@@ -34,9 +34,9 @@ better-diff = "^0.1.3"
 
 # Additional support libraries
 # These dependencies were selected because they are already used by black.
-click = ">=7.1.2,<9.0"
-toml = ">=0.10.1,<0.11"
-isort = ">=5.10,<10.0"
+click = ">=7.1.2"
+toml = ">=0.10.1"
+isort = ">=5.10,<10.0" # used for sorting imports in "format", so considered critical
 
 # flake8 plugins should be listed here (in alphabetical order)
 flake8-black = ">=0.2.1,<0.5"
