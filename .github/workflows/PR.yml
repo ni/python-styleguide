@@ -18,7 +18,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [macos-27, windows-2025, ubuntu-24.04]
+        os: [macos-26, windows-2025, ubuntu-24.04]
         python-version: [3.9, 3.14] # oldest supported and latest tested
     steps:
       - name: Check out repo
