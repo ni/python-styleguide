@@ -542,6 +542,7 @@ description = "Pytest plugin for Click"
 optional = false
 python-versions = "*"
 groups = ["dev"]
+markers = "python_version < \"3.12\""
 files = [
     {file = "pytest_click-1.1.0-py3-none-any.whl", hash = "sha256:eade4742c2f02c345e78a32534a43e8db04acf98d415090539dacc880b7cd0e9"},
     {file = "pytest_click-1.1.0.tar.gz", hash = "sha256:fdd9f6721f877dda021e7c5dc73e70aecd37e5ed23ec6820f8a7b3fd7b4f8d30"},
@@ -550,6 +551,26 @@ files = [
 [package.dependencies]
 click = ">=6.0"
 pytest = ">=5.0"
+
+[[package]]
+name = "pytest-click"
+version = "2.0.0"
+description = "Pytest plugin for Click"
+optional = false
+python-versions = ">=3.11"
+groups = ["dev"]
+markers = "python_version >= \"3.12\""
+files = [
+    {file = "pytest_click-2.0.0-py3-none-any.whl", hash = "sha256:fdc69f40139de0476feac420f450c84eac8a5ad182ce467d661f7dcaf303656b"},
+    {file = "pytest_click-2.0.0.tar.gz", hash = "sha256:12e314617a3d88b416d48d5afb869da75992dc08bed948d6214fff921b26daf6"},
+]
+
+[package.dependencies]
+click = ">=6.0"
+pytest = ">=7.0"
+
+[package.extras]
+tests = ["coverage[toml] (>=7.2)", "pytest (>=8)"]
 
 [[package]]
 name = "pytest-snapshot"
