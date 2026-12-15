@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Drop Python 3.9 and 3.10 support
+- Update black to 26.x, which changes some formatting and allows installing the fix for GHSA-3936-cmfr-pm3m
+
 ## [0.5.2] - 2026-08-24
 
 ### Changed
