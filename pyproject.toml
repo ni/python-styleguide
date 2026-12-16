@@ -17,7 +17,7 @@ include = ["ni_python_styleguide/config.toml"]
 
 
 [tool.poetry.dependencies]
-python = "^3.9"
+python = "^3.11"
 pathspec = ">=0.11.1"
 
 # Tools we aggregate
