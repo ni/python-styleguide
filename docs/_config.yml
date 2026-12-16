@@ -1,2 +1,5 @@
 title: NI Python Styleguide
 theme: minima
+exclude:
+  - update-github-pages-dependencies.sh
+  - Dockerfile
