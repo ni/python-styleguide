@@ -1,10 +1,10 @@
 """Tests for the "lint" subcommand of ni-python-styleguide."""
 
 import itertools
+import json
 import textwrap
 
 import pytest
-import toml
 
 TOO_LONG_LINE = "a_really_long_order = [" + ", ".join(itertools.repeat('"spam"', 10)) + "]\n"
 NO_DOC_STRING = textwrap.dedent(f"""\
@@ -35,9 +35,8 @@ def config_write(tmp_path):
 
     def writer(**config_data):
         (tmp_path / "pyproject.toml").write_text(
-            toml.dumps(
-                {"tool": {"ni-python-styleguide": config_data}},
-            )
+            "[tool.ni-python-styleguide]\n"
+            + "".join(f"{key} = {json.dumps(value)}\n" for key, value in config_data.items())
         )
 
     return writer
