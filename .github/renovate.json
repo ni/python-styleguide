@@ -3,7 +3,41 @@
     "extends": [
         "local>ni/python-renovate-config:recommended"
     ],
+    "customManagers": [
+        {
+            "customType": "regex",
+            "description": "Update GitHub runner OS versions in workflow matrices.",
+            "managerFilePatterns": [
+                "/^\\.github/workflows/.*\\.ya?ml$/"
+            ],
+            "matchStrings": [
+                "-\\s+(?:macos|windows|ubuntu)-(?<currentValue>[\\d.]+)\\s+# renovate:(?<depName>macos|windows|ubuntu)"
+            ],
+            "datasourceTemplate": "github-runners",
+            "versioningTemplate": "github-runners",
+            "autoReplaceStringTemplate": "- {{{depName}}}-{{{newValue}}} # renovate:{{{depName}}}"
+        }
+    ],
     "packageRules": [
+        {
+            "description": "Wait 2 weeks before updating GitHub runner OS versions.",
+            "matchDatasources": [
+                "github-runners"
+            ],
+            "minimumReleaseAge": "14 days"
+        },
+        {
+            "description": "Group minor/patch GitHub runner updates together.",
+            "matchDatasources": [
+                "github-runners"
+            ],
+            "matchUpdateTypes": [
+                "minor",
+                "patch"
+            ],
+            "groupName": "GitHub runners",
+            "groupSlug": "github-runners"
+        },
         {
             "description": "Update Ruby packages early Monday mornings.",
             "matchCategories": [

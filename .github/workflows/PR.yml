@@ -18,7 +18,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [macos-26, windows-2025, ubuntu-24.04]
+        os:
+          - macos-26 # renovate:macos
+          - windows-2025 # renovate:windows
+          - ubuntu-24.04 # renovate:ubuntu
         python-version: [3.11, 3.14] # oldest supported and latest tested
     steps:
       - name: Check out repo
@@ -33,7 +36,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [macos-26, windows-2025, ubuntu-24.04]
+        os:
+          - macos-26 # renovate:macos
+          - windows-2025 # renovate:windows
+          - ubuntu-24.04 # renovate:ubuntu
         python-version: [3.11, 3.12, 3.13, 3.14, 3.14t]
     steps:
       - name: Check out repo
