@@ -1,9 +1,9 @@
 import pathlib
 import sys
+import tomllib
 import typing
 
 import click
-import toml
 
 from ni_python_styleguide import _acknowledge_existing_errors, _fix, _Flake8Error, _lint
 
@@ -18,10 +18,11 @@ def _read_pyproject_toml(ctx, param, value):
     value = value or "pyproject.toml"  # Only accept local pyproject.toml if not specified
 
     try:
-        pyproject_data = toml.load(value)
+        with open(value, "rb") as f:
+            pyproject_data = tomllib.load(f)
     except FileNotFoundError:
         return None
-    except (toml.TomlDecodeError, OSError) as e:
+    except (tomllib.TOMLDecodeError, OSError) as e:
         raise click.FileError(filename=value, hint=f"Error reading configuration file: {e}")
 
     ctx.ensure_object(dict)
